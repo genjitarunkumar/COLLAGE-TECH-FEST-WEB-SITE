@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b13">
+  <meta name="description" content="One platform for every event, every participant, and every fest moment. Discover events, explore the schedule, and be part of campus tech fest.">
+  <title>TECHNOVA — College TechFest</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg: #090b13;
+      --surface: #11141f;
+      --surface-2: #171b28;
+      --line: rgba(235, 239, 255, .1);
+      --text: #f2f3f8;
+      --muted: #9a9daf;
+      --lime: #d3ff62;
+      --violet: #9a83ff;
+      --cyan: #66e4dc;
+      --orange: #ff9a68;
+      --font: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+      --mono: "DM Mono", monospace;
+      --radius: 20px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 var(--font); }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--lime); color: #14170c; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 104px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 14px currentColor; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -.045em; }
+    h2 { margin: 12px 0 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.04; }
+    .section-intro { max-width: 460px; margin: 14px 0 0; color: var(--muted); }
+    .btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 999px; background: var(--lime); color: #14170c; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-2px); background: #e1ff91; }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-quiet { border-color: var(--line); background: transparent; color: var(--text); }
+    .btn-quiet:hover { border-color: rgba(211,255,98,.45); background: rgba(211,255,98,.07); }
+    .btn-small { min-height: 38px; padding: 0 14px; font-size: 13px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-weight: 600; }
+    .text-link:hover { gap: 13px; }
+
+    /* Navigation */
+    .topbar { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(9,11,19,.84); backdrop-filter: blur(18px); }
+    .nav { display: flex; height: 76px; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font: 700 17px var(--display); letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--lime); color: #14170c; }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand small { display: block; margin-top: -3px; color: var(--muted); font: 9px var(--mono); letter-spacing: .13em; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #c3c5d0; font-size: 13px; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .mobile-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+    .mobile-toggle svg { width: 19px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; min-height: 680px; padding: 82px 0 66px; }
+    .hero::before { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse at 74% 38%, rgba(114,79,255,.18), transparent 34%), radial-gradient(ellipse at 94% 74%, rgba(102,228,220,.1), transparent 30%); content: ""; }
+    .hero-grid { display: grid; min-height: 520px; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 38px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .live-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid rgba(211,255,98,.2); border-radius: 99px; background: rgba(211,255,98,.06); color: #d8e6ae; font: 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .live-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+    .hero h1 { max-width: 690px; margin: 25px 0 21px; font-size: clamp(66px, 9.5vw, 120px); line-height: .86; letter-spacing: -.085em; }
+    .hero h1 span { color: var(--lime); }
+    .hero-copy > p { max-width: 470px; margin: 0; color: #a7a9b7; font-size: 16px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 30px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 43px; }
+    .meta-item { display: flex; align-items: center; gap: 10px; color: #b6b8c5; font-size: 12px; }
+    .meta-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--lime); }
+    .meta-icon svg { width: 16px; }
+    .hero-art { position: relative; min-height: 490px; }
+    .hero-orbit { position: absolute; width: min(100%, 495px); aspect-ratio: 1; top: 50%; left: 50%; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.1); border-radius: 50%; }
+    .hero-orbit::before, .hero-orbit::after { position: absolute; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; content: ""; }
+    .hero-orbit::before { inset: 10%; }
+    .hero-orbit::after { inset: 21%; }
+    .orbit-dash { position: absolute; inset: 7%; border: 1px dashed rgba(211,255,98,.18); border-radius: 50%; animation: spin 48s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-image { position: absolute; z-index: 1; width: 69%; aspect-ratio: .79; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(2deg); overflow: hidden; border: 1px solid rgba(255,255,255,.19); border-radius: 190px 190px 26px 26px; background: linear-gradient(160deg, #393067, #12151f 58%, #222b38); box-shadow: 0 35px 100px rgba(0,0,0,.4); }
+    .hero-image img { width: 100%; height: 100%; object-fit: cover; opacity: .63; mix-blend-mode: screen; }
+    .hero-image::after { position: absolute; inset: 0; background: linear-gradient(0deg, #0d1019 0%, transparent 58%, rgba(95,72,194,.13)); content: ""; }
+    .image-caption { position: absolute; z-index: 2; right: 24px; bottom: 24px; left: 24px; }
+    .image-caption span { color: var(--lime); font: 10px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .image-caption strong { display: block; margin-top: 5px; font: 600 22px var(--display); }
+    .float-chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(19,22,33,.88); box-shadow: 0 15px 40px rgba(0,0,0,.25); backdrop-filter: blur(10px); }
+    .float-chip strong { display: block; font: 600 13px var(--display); }
+    .float-chip small { display: block; color: var(--muted); font-size: 10px; }
+    .chip-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: rgba(211,255,98,.12); color: var(--lime); }
+    .chip-icon svg { width: 18px; }
+    .chip-one { top: 13%; right: -1%; }
+    .chip-two { bottom: 15%; left: -1%; }
+    .chip-two .chip-icon { background: rgba(154,131,255,.16); color: #bcaeff; }
+    .scroll-note { position: absolute; right: 24px; bottom: 45px; color: #686b7a; font: 9px var(--mono); letter-spacing: .12em; writing-mode: vertical-rl; }
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
+    .ticker-track { display: flex; width: max-content; align-items: center; gap: 34px; padding: 17px 0; animation: marquee 35s linear infinite; }
+    .ticker-item { display: flex; align-items: center; gap: 34px; color: #c1c3ce; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .ticker-item::after { color: var(--lime); content: "✳"; font-size: 14px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Announcements */
+    .announcement-strip { padding: 23px 0; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(211,255,98,.075), transparent 80%); }
+    .announcement-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .announcement-label { display: flex; flex: 0 0 auto; align-items: center; gap: 10px; color: var(--lime); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .announcement-copy { flex: 1; color: #d5d6dd; font-size: 13px; }
+    .announcement-copy strong { color: white; }
+    .announcement-date { color: var(--muted); font: 10px var(--mono); white-space: nowrap; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .about-visual { position: relative; min-height: 420px; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, #24213b, #12151e 62%); }
+    .about-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: .55; mix-blend-mode: screen; }
+    .about-visual::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,11,19,.9), transparent 75%); content: ""; }
+    .about-stamp { position: absolute; z-index: 1; top: 22px; left: 22px; padding: 8px 11px; border: 1px solid rgba(255,255,255,.18); border-radius: 99px; background: rgba(9,11,19,.42); color: white; font: 10px var(--mono); letter-spacing: .08em; }
+    .about-visual-caption { position: absolute; z-index: 1; right: 28px; bottom: 24px; left: 28px; }
+    .about-visual-caption strong { display: block; font: 600 28px var(--display); }
+    .about-visual-caption span { color: #c4c6d0; font-size: 12px; }
+    .about-copy h2 { margin-bottom: 22px; }
+    .about-copy > p { color: var(--muted); }
+    .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 27px; }
+    .value-card { padding: 17px 0; border-top: 1px solid var(--line); }
+    .value-card strong { display: block; margin-bottom: 4px; font: 600 14px var(--display); }
+    .value-card span { color: var(--muted); font-size: 12px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .stat strong { display: block; color: var(--lime); font: 600 27px var(--display); letter-spacing: -.05em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    /* Event listings */
+    .events-section { background: #0c0e17; }
+    .event-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 25px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: #aeb0bd; font-size: 12px; cursor: pointer; transition: .2s; }
+    .filter-chip:hover, .filter-chip.active { border-color: var(--lime); background: rgba(211,255,98,.1); color: var(--lime); }
+    .search-box { display: flex; width: min(100%, 250px); align-items: center; gap: 9px; padding: 0 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+    .search-box svg { width: 16px; flex: 0 0 auto; color: var(--muted); }
+    .search-box input { width: 100%; height: 40px; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 12px; }
+    .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .event-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: transform .22s, border-color .22s; }
+    .event-card:hover { transform: translateY(-5px); border-color: rgba(211,255,98,.38); }
+    .event-art { position: relative; display: flex; min-height: 173px; align-items: end; padding: 17px; overflow: hidden; background: var(--card-bg, linear-gradient(130deg,#28324c,#171b27)); }
+    .event-art::before { position: absolute; width: 220px; height: 220px; top: -86px; right: -28px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; box-shadow: 0 0 0 22px rgba(255,255,255,.035), 0 0 0 47px rgba(255,255,255,.025); content: ""; }
+    .event-art::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,10,17,.75), transparent 85%); content: ""; }
+    .event-glyph { position: absolute; top: 17px; right: 22px; color: rgba(255,255,255,.8); font: 66px/.9 var(--display); letter-spacing: -.12em; }
+    .category-tag { position: relative; z-index: 1; padding: 6px 9px; border: 1px solid rgba(255,255,255,.16); border-radius: 99px; background: rgba(9,11,19,.45); color: white; font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .event-body { padding: 17px; }
+    .event-title-row { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .event-title-row h3 { margin: 0; font-size: 21px; line-height: 1.2; }
+    .event-arrow { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--lime); }
+    .event-arrow svg { width: 14px; }
+    .event-body p { min-height: 40px; margin: 9px 0 15px; color: var(--muted); font-size: 12px; }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 9px 14px; padding-top: 13px; border-top: 1px solid var(--line); color: #b6b8c3; font-size: 10px; }
+    .event-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .event-meta svg { width: 13px; color: var(--lime); }
+    .event-empty { grid-column: 1/-1; padding: 44px 20px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+
+    /* Schedule */
+    .schedule-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 56px; }
+    .schedule-aside { position: sticky; top: 110px; align-self: start; }
+    .day-switch { display: flex; gap: 8px; margin: 26px 0 17px; }
+    .day-btn { flex: 1; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); text-align: left; cursor: pointer; }
+    .day-btn strong { display: block; color: inherit; font: 600 13px var(--display); }
+    .day-btn span { font-size: 10px; }
+    .day-btn.active { border-color: rgba(211,255,98,.55); background: rgba(211,255,98,.08); color: var(--lime); }
+    .schedule-hint { color: var(--muted); font-size: 12px; }
+    .schedule-list { border-top: 1px solid var(--line); }
+    .schedule-item { display: grid; grid-template-columns: 89px 1fr 115px; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .schedule-time { color: var(--lime); font: 11px var(--mono); }
+    .schedule-event strong { display: block; font: 600 15px var(--display); }
+    .schedule-event span { color: var(--muted); font-size: 11px; }
+    .schedule-room { color: #c3c5cf; font-size: 11px; text-align: right; }
+    .schedule-type { display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 99px; background: rgba(154,131,255,.12); color: #bcaeff; font: 9px var(--mono); }
+
+    /* Feature toolkit */
+    .toolkit { background: #0c0e17; }
+    .toolkit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .tool-card { min-height: 160px; padding: 20px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, rgba(255,255,255,.035), transparent); }
+    .tool-icon { display: grid; width: 36px; height: 36px; margin-bottom: 19px; place-items: center; border: 1px solid rgba(211,255,98,.2); border-radius: 12px; background: rgba(211,255,98,.08); color: var(--lime); }
+    .tool-icon svg { width: 18px; }
+    .tool-card h3 { margin: 0 0 7px; font-size: 15px; letter-spacing: -.02em; }
+    .tool-card p { margin: 0; color: var(--muted); font-size: 11px; }
+    .enhancement-note { margin: 20px 0 0; color: var(--muted); font-size: 11px; }
+
+    /* Gallery and sponsors */
+    .gallery-grid { display: grid; grid-template-columns: 1.25fr .8fr .8fr; grid-template-rows: 190px 190px; gap: 12px; }
+    .gallery-item { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #191c29; cursor: pointer; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: .7; transition: transform .35s, opacity .35s; }
+    .gallery-item:hover img { transform: scale(1.05); opacity: .95; }
+    .gallery-item::after { position: absolute; inset: 35% 0 0; background: linear-gradient(0deg, rgba(8,10,16,.72), transparent); content: ""; pointer-events: none; }
+    .gallery-caption { position: absolute; z-index: 1; bottom: 14px; left: 15px; color: white; font: 12px var(--display); }
+    .sponsor-band { padding: 40px 0; border-block: 1px solid var(--line); background: rgba(255,255,255,.016); }
+    .sponsor-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .sponsor-head span { color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .sponsor-list { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; gap: 20px; }
+    .sponsor-name { color: #c4c6d0; font: 600 18px var(--display); letter-spacing: -.05em; text-align: center; }
+    .sponsor-name:nth-child(2) { color: #a69bff; }
+    .sponsor-name:nth-child(3) { color: #92d8d1; }
+    .sponsor-name:nth-child(4) { color: #f1ad83; }
+    .sponsor-name small { display: block; color: #777a89; font: 8px var(--mono); letter-spacing: .12em; }
+
+    /* FAQ/contact */
+    .faq-layout { display: grid; grid-template-columns: .72fr 1.28fr; gap: 65px; }
+    .faq-copy p { margin-top: 17px; color: var(--muted); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-question { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 0; border: 0; background: transparent; color: var(--text); text-align: left; font: 500 15px var(--display); cursor: pointer; }
+    .faq-question svg { width: 17px; flex: 0 0 auto; color: var(--lime); transition: transform .2s; }
+    .faq-item.open .faq-question svg { transform: rotate(45deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s; }
+    .faq-answer > div { overflow: hidden; color: var(--muted); font-size: 12px; }
+    .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.open .faq-answer > div { padding: 0 25px 18px 0; }
+    .contact-section { padding-top: 20px; }
+    .contact-card { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; padding: clamp(25px, 5vw, 54px); overflow: hidden; border: 1px solid rgba(211,255,98,.2); border-radius: 26px; background: radial-gradient(ellipse at 12% 0%, rgba(211,255,98,.11), transparent 45%), #11141d; }
+    .contact-card h2 { max-width: 490px; font-size: clamp(34px, 5vw, 55px); }
+    .contact-card p { max-width: 410px; margin: 15px 0 24px; color: var(--muted); }
+    .contact-details { display: grid; gap: 12px; margin-top: 26px; }
+    .contact-detail { display: flex; align-items: center; gap: 10px; color: #d0d1d9; font-size: 12px; }
+    .contact-detail svg { width: 16px; color: var(--lime); }
+    .contact-form { display: grid; gap: 12px; align-content: center; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: #b9bbc6; font-size: 11px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; outline: 0; background: rgba(5,7,12,.45); color: var(--text); font-size: 12px; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(211,255,98,.65); }
+    .field textarea { min-height: 86px; resize: vertical; }
+    .form-note { margin: 0; color: #7e8190; font-size: 10px; }
+    .form-feedback { min-height: 18px; margin: 0; color: var(--lime); font-size: 12px; }
+
+    /* Footer */
+    footer { padding: 30px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-copy { color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 17px; color: #b7b9c4; font-size: 11px; }
+    .footer-links a:hover { color: var(--lime); }
+
+    /* Dialogs and demo panels */
+    .modal-backdrop { position: fixed; z-index: 50; inset: 0; display: none; place-items: center; padding: 22px; background: rgba(3,4,8,.78); backdrop-filter: blur(10px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { position: relative; width: min(100%, 600px); max-height: min(86vh, 820px); overflow: auto; border: 1px solid rgba(255,255,255,.13); border-radius: 22px; background: #11141e; box-shadow: 0 35px 100px rgba(0,0,0,.5); }
+    .modal-wide { width: min(100%, 920px); }
+    .modal-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 25px 26px 17px; border-bottom: 1px solid var(--line); }
+    .modal-head h2 { margin: 0; font-size: 28px; }
+    .modal-head p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .close-btn { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: #c5c6cf; cursor: pointer; }
+    .close-btn svg { width: 15px; }
+    .modal-content { padding: 23px 26px 26px; }
+    .auth-tabs { display: flex; gap: 7px; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #0b0d14; }
+    .auth-tab { flex: 1; padding: 9px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer; }
+    .auth-tab.active { background: var(--surface-2); color: var(--text); }
+    .auth-form { display: grid; gap: 12px; }
+    .demo-warning { margin: 16px 0 0; padding: 11px 12px; border: 1px solid rgba(255,154,104,.2); border-radius: 10px; background: rgba(255,154,104,.06); color: #d2b2a1; font-size: 10px; }
+    .detail-hero { position: relative; min-height: 165px; padding: 20px; overflow: hidden; background: var(--card-bg, linear-gradient(130deg,#28324c,#171b27)); }
+    .detail-hero::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,11,19,.72), transparent); content: ""; }
+    .detail-hero .category-tag { position: absolute; z-index: 1; bottom: 18px; left: 20px; }
+    .detail-glyph { position: absolute; top: 10px; right: 24px; color: rgba(255,255,255,.8); font: 92px/.9 var(--display); }
+    .detail-desc { color: #c4c6d0; font-size: 13px; }
+    .detail-facts { display: grid; grid-template-columns: repeat(2,1fr); gap: 11px; margin: 18px 0; }
+    .detail-fact { padding: 12px; border: 1px solid var(--line); border-radius: 11px; }
+    .detail-fact span { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; }
+    .detail-fact strong { display: block; margin-top: 4px; font: 500 12px var(--display); }
+    .detail-rules { padding: 14px; border-radius: 12px; background: rgba(255,255,255,.035); }
+    .detail-rules strong { font: 600 12px var(--display); }
+    .detail-rules p { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .dashboard-tabs { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 26px; border-bottom: 1px solid var(--line); }
+    .dashboard-tab { padding: 13px 10px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; }
+    .dashboard-tab.active { border-color: var(--lime); color: var(--lime); }
+    .dashboard-content { padding: 22px 26px 27px; }
+    .dashboard-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 20px; }
+    .dashboard-stat { padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .dashboard-stat strong { display: block; color: var(--lime); font: 600 23px var(--display); }
+    .dashboard-stat span { color: var(--muted); font-size: 9px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); font-size: 10px; }
+    th { color: var(--muted); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    td { color: #d1d2da; }
+    tr:last-child td { border-bottom: 0; }
+    .status-tag { display: inline-flex; padding: 4px 8px; border-radius: 99px; background: rgba(211,255,98,.09); color: var(--lime); font: 9px var(--mono); }
+    .status-pending { background: rgba(255,154,104,.1); color: #ffb38d; }
+    .row-actions { display: flex; gap: 6px; }
+    .mini-btn { padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: #ccc; font-size: 9px; cursor: pointer; }
+    .mini-btn:hover { border-color: var(--lime); color: var(--lime); }
+    .admin-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .admin-toolbar p { margin: 0; color: var(--muted); font-size: 11px; }
+    .admin-toolbar .search-box { width: 210px; }
+    .admin-tabs-note { margin: 0 26px 16px; padding: 10px 12px; border: 1px solid rgba(255,154,104,.2); border-radius: 10px; background: rgba(255,154,104,.05); color: #d4b09d; font-size: 10px; }
+    .empty-note { padding: 28px 14px; color: var(--muted); font-size: 12px; text-align: center; }
+    .toast { position: fixed; z-index: 80; right: 22px; bottom: 22px; max-width: min(380px, calc(100% - 44px)); padding: 13px 17px; transform: translateY(20px); border: 1px solid rgba(211,255,98,.25); border-radius: 12px; background: #171c20; color: var(--text); box-shadow: 0 12px 40px rgba(0,0,0,.35); font-size: 12px; opacity: 0; pointer-events: none; transition: .25s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links a:nth-child(4), .nav-links a:nth-child(5) { display: none; }
+      .hero-grid { grid-template-columns: 1fr .8fr; }
+      .hero-art { min-height: 410px; }
+      .event-grid { grid-template-columns: repeat(2,1fr); }
+      .toolkit-grid { grid-template-columns: repeat(3,1fr); }
+      .about-grid { gap: 40px; }
+      .schedule-layout, .faq-layout { gap: 36px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      .section { padding: 74px 0; }
+      .nav { height: 66px; }
+      .nav-links { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 22px 18px; border-bottom: 1px solid var(--line); background: rgba(9,11,19,.98); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a, .nav-links a:nth-child(4), .nav-links a:nth-child(5) { display: block; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+      .nav-links a:last-child { border: 0; }
+      .nav-actions .btn-quiet { display: none; }
+      .mobile-toggle { display: grid; }
+      .hero { min-height: auto; padding: 65px 0 42px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero h1 { font-size: clamp(68px, 18vw, 105px); }
+      .hero-art { min-height: 365px; margin: 4px 0 0; }
+      .hero-orbit { width: min(86vw, 370px); }
+      .hero-image { width: 64%; }
+      .chip-one { right: 0; }
+      .chip-two { left: 0; }
+      .scroll-note { display: none; }
+      .announcement-inner { align-items: start; flex-wrap: wrap; gap: 8px 14px; }
+      .announcement-copy { flex-basis: calc(100% - 130px); }
+      .announcement-date { margin-left: 28px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 27px; }
+      .section-heading > .btn { align-self: start; }
+      .about-grid, .contact-card { grid-template-columns: 1fr; gap: 30px; }
+      .about-visual { min-height: 330px; }
+      .event-grid { grid-template-columns: repeat(2,1fr); gap: 11px; }
+      .event-art { min-height: 138px; }
+      .event-body { padding: 13px; }
+      .event-title-row h3 { font-size: 18px; }
+      .event-body p { min-height: 58px; font-size: 11px; }
+      .schedule-layout, .faq-layout { grid-template-columns: 1fr; gap: 26px; }
+      .schedule-aside { position: static; }
+      .day-switch { max-width: 380px; }
+      .toolkit-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-grid { grid-template-rows: 170px 140px; gap: 8px; }
+      .sponsor-list { grid-template-columns: repeat(3,1fr); gap: 22px 10px; }
+      .contact-card { gap: 23px; }
+      .footer-row { align-items: start; flex-direction: column; }
+      .dashboard-stats { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 420px) {
+      .hero-meta { gap: 14px; }
+      .hero-meta .meta-item { font-size: 10px; }
+      .event-grid { grid-template-columns: 1fr; }
+      .event-art { min-height: 170px; }
+      .event-body p { min-height: auto; }
+      .search-box { width: 100%; }
+      .event-tools { align-items: stretch; }
+      .schedule-item { grid-template-columns: 70px 1fr; gap: 10px; }
+      .schedule-room { grid-column: 2; text-align: left; }
+      .toolkit-grid { gap: 9px; }
+      .tool-card { min-height: 150px; padding: 15px; }
+      .detail-facts { grid-template-columns: 1fr 1fr; }
+      .modal-backdrop { padding: 12px; }
+      .modal-head, .modal-content, .dashboard-content { padding-right: 17px; padding-left: 17px; }
+      .dashboard-tabs { padding-inline: 17px; }
+      .admin-tabs-note { margin-inline: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Technova home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l14 12V6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="18" r="2" fill="currentColor"/></svg></span>
+        <span>TECHNOVA<small>COLLEGE TECH FEST</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#gallery">Gallery</a><a href="#faq">FAQs</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-quiet btn-small" id="accountButton" type="button">My dashboard</button>
+        <button class="btn btn-small" type="button" data-open-auth>Join the fest <span aria-hidden="true">↗</span></button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill"><i></i> The campus is about to come alive</div>
+          <h1>MAKE<br>ROOM FOR<br><span>WHAT'S NEXT.</span></h1>
+          <p>Two days of big ideas, bold builds, and unexpected connections. Find your people, pick your challenge, and make something unforgettable.</p>
+          <div class="hero-buttons">
+            <a class="btn" href="#events">Explore events <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-quiet" href="#schedule">See the schedule</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item"><span class="meta-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Fest dates<br><strong>Coming soon</strong></span></div>
+            <div class="meta-item"><span class="meta-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span><span>Where it happens<br><strong>Your campus</strong></span></div>
+            <div class="meta-item"><span class="meta-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3.8 7.5v9L12 21l8.2-4.5v-9L12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 2.5 2.5L16.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One campus<br><strong>Endless possibilities</strong></span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="A look into the world of the college tech fest">
+          <div class="hero-orbit"><div class="orbit-dash"></div></div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A crowd gathering beneath lights at a live campus event">
+            <div class="image-caption"><span>Ideas in motion</span><strong>Built together.<br>Celebrated together.</strong></div>
+          </div>
+          <div class="float-chip chip-one"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></svg></span><span><strong>Curiosity, switched on</strong><small>There’s a place for your kind of bold</small></span></div>
+          <div class="float-chip chip-two"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Bring your whole crew</strong><small>Solo sparks welcome, too</small></span></div>
+        </div>
+      </div>
+      <span class="scroll-note">SCROLL TO EXPLORE ↓</span>
+    </section>
+
+    <div class="ticker" aria-label="Fest highlights">
+      <div class="ticker-track" aria-hidden="true">
+        <span class="ticker-item">Build something real</span><span class="ticker-item">Find your next collaborator</span><span class="ticker-item">Learn by doing</span><span class="ticker-item">Make a little noise</span><span class="ticker-item">Build something real</span><span class="ticker-item">Find your next collaborator</span><span class="ticker-item">Learn by doing</span><span class="ticker-item">Make a little noise</span>
+      </div>
+    </div>
+
+    <section class="announcement-strip" aria-label="Latest announcement">
+      <div class="wrap announcement-inner">
+        <span class="announcement-label"><span aria-hidden="true">◉</span> Latest update</span>
+        <div class="announcement-copy"><strong>Save the date:</strong> fest dates, registration windows, and the full line-up will be announced here soon.</div>
+        <span class="announcement-date">FEST UPDATE</span>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Students collaborating at a campus gathering">
+          <span class="about-stamp">A FEST FOR THE CURIOUS</span>
+          <div class="about-visual-caption"><strong>More than a competition.</strong><span>A meeting point for makers, dreamers, and doers.</span></div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">A little about us</span>
+          <h2>BIG IDEAS<br>NEED A <span style="color:var(--lime)">PLACE</span><br>TO HAPPEN.</h2>
+          <p>TECHNOVA is your campus’s home for experimentation, collaboration, and a healthy bit of competition. Whether you’re here to build, perform, problem-solve, or cheer on your friends, there’s room to get involved.</p>
+          <p>Made by students, for students—with a whole community of organizers, coordinators, mentors, and partners behind it.</p>
+          <div class="value-grid">
+            <div class="value-card"><strong>Try something new</strong><span>Hands-on challenges for every kind of curious.</span></div>
+            <div class="value-card"><strong>Make your people</strong><span>Find a team, share a skill, start a conversation.</span></div>
+            <div class="value-card"><strong>Learn in the doing</strong><span>Workshops and ideas you can take with you.</span></div>
+            <div class="value-card"><strong>Celebrate the build</strong><span>Give every great idea its moment.</span></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><strong>01</strong><span>Campus-wide community</span></div>
+            <div class="stat"><strong>∞</strong><span>Ways to take part</span></div>
+            <div class="stat"><strong>YOU</strong><span>Make it what it is</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section events-section" id="events">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Choose your challenge</span><h2>FIND YOUR<br>THING.</h2><p class="section-intro">From rapid-fire coding to creative showdowns, explore the line-up and find an event that gets you going.</p></div>
+          <button class="btn btn-quiet" type="button" data-open-auth>Register for an event <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="event-tools">
+          <div class="filters" id="eventFilters" aria-label="Filter events by category">
+            <button class="filter-chip active" type="button" data-category="all">All events</button>
+            <button class="filter-chip" type="button" data-category="technical">Technical</button>
+            <button class="filter-chip" type="button" data-category="workshop">Workshops</button>
+            <button class="filter-chip" type="button" data-category="creative">Creative</button>
+            <button class="filter-chip" type="button" data-category="gaming">Gaming</button>
+          </div>
+          <label class="search-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="eventSearch" type="search" placeholder="Find an event…" aria-label="Search events"></label>
+        </div>
+        <div class="event-grid" id="eventGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap schedule-layout">
+        <div class="schedule-aside">
+          <span class="eyebrow">Save yourself a spot</span>
+          <h2>GOOD<br>THINGS,<br>IN ORDER.</h2>
+          <p class="section-intro">A first look at how the days could flow. Exact timings, event rooms, and updates will be shared closer to the fest.</p>
+          <div class="day-switch" role="tablist" aria-label="Choose schedule day">
+            <button class="day-btn active" type="button" role="tab" aria-selected="true" data-day="1"><strong>Day one</strong><span>Explore &amp; build</span></button>
+            <button class="day-btn" type="button" role="tab" aria-selected="false" data-day="2"><strong>Day two</strong><span>Play &amp; celebrate</span></button>
+          </div>
+          <p class="schedule-hint">Times and venues are sample placeholders; the official schedule will be published here.</p>
+        </div>
+        <div class="schedule-list" id="scheduleList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section toolkit" id="platform">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">From first click to final cheer</span><h2>THE FEST,<br>ALL IN ONE PLACE.</h2><p class="section-intro">A friendly front door for participants—and a practical toolkit for the people who make the fest happen.</p></div>
+          <button class="btn btn-quiet" type="button" id="openAdmin">Organizer preview <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="toolkit-grid">
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>Your participant account</h3><p>Sign up, sign in, update your profile, and keep your registration history together.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Event discovery</h3><p>Browse, filter, and search events. See the rules, eligibility, capacity, and deadline.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v4M16 3v4M4 10h16m-9 4 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Simple registration</h3><p>Join solo or as a team, get a confirmation, and manage eligible registrations.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Organizer dashboard</h3><p>Manage events and registrations, review entries, and keep important actions accountable.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 10h10M4 15h16M4 20h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="10" r="2" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Updates that reach you</h3><p>Find announcements and schedule changes, with priority notices easy to spot.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 5h18v14H3zM3 7l9 6 9-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>People behind the fest</h3><p>Meet sponsors, browse fest moments, and get in touch with the organizing team.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2M14 18h6v2h-6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><h3>Optional: QR check-in</h3><p>Quick participant check-in can be added when the event team is ready.</p></article>
+          <article class="tool-card"><span class="tool-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 7h8M8 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><h3>More room to grow</h3><p>Reminders, certificates, payments, attendance, leaderboards, and insights.</p></article>
+        </div>
+        <p class="enhancement-note">Optional features are ideas for future releases—not active services on this preview.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Little snapshots, big memories</span><h2>THE FEELING<br>STAYS WITH YOU.</h2><p class="section-intro">A moodboard for the moments we’re here to make. The gallery will fill with real fest highlights after the event.</p></div>
+          <a class="text-link" href="#contact">Share your fest idea <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button" data-lightbox="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=1400&amp;q=90" aria-label="View a live event moment"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="A live event filled with light and energy"><span class="gallery-caption">The room, buzzing</span></button>
+          <button class="gallery-item" type="button" data-lightbox="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" aria-label="View a campus collaboration moment"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Students meeting and working together"><span class="gallery-caption">Meet your next teammate</span></button>
+          <button class="gallery-item" type="button" data-lightbox="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" aria-label="View a creative working session"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Hands-on creative work at a laptop"><span class="gallery-caption">Ideas becoming things</span></button>
+          <button class="gallery-item" type="button" data-lightbox="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" aria-label="View a workshop moment"><img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="People collaborating during a workshop"><span class="gallery-caption">Learn by doing</span></button>
+          <button class="gallery-item" type="button" data-lightbox="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&amp;fit=crop&amp;w=1200&amp;q=90" aria-label="View a creative stage moment"><img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="An audience enjoying a live performance"><span class="gallery-caption">Make a little noise</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sponsor-band" aria-label="Fest partners">
+      <div class="wrap">
+        <div class="sponsor-head"><span>Good people making good things possible</span><a class="text-link" href="#contact">Become a partner <span aria-hidden="true">↗</span></a></div>
+        <div class="sponsor-list">
+          <div class="sponsor-name">NORTHSTAR<small>FUTURE PARTNER</small></div>
+          <div class="sponsor-name">orbit<span style="color:var(--text)">.labs</span><small>FUTURE PARTNER</small></div>
+          <div class="sponsor-name">FIELDNOTE<small>FUTURE PARTNER</small></div>
+          <div class="sponsor-name">Goodside<small>FUTURE PARTNER</small></div>
+          <div class="sponsor-name">NEXT /<small>FUTURE PARTNER</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-copy">
+          <span class="eyebrow">Good questions</span>
+          <h2>BEFORE<br>YOU ASK.</h2>
+          <p>Need a hand? Start here, or send the organizing team a note. We’ll make sure you know what’s next.</p>
+          <a class="text-link" href="#contact">Talk to the team <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item open"><button class="faq-question" type="button" aria-expanded="true">Who can take part? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Event eligibility can differ. Check each event’s details for who can join, team size, and any experience requirements. The final rules will be posted with the official line-up.</div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Can I register as a team? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Yes, where an event allows it. Team events will show their minimum and maximum size. One teammate can create the entry and add the rest of the team during registration.</div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">How do I know if I’m registered? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Once registrations open, sign in to see your confirmation and registration history in your participant dashboard. Any approval requirements will be shown on the event page.</div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">Where can I find schedule changes? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Check the schedule and latest announcements on this page. Important updates will be highlighted; registered participants should also keep an eye on official organizer communications.</div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">I need to cancel or change my registration. <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Cancellation depends on the event rules and deadline. When registration opens, check your dashboard or contact the organizers for help with a change.</div></div></article>
+          <article class="faq-item"><button class="faq-question" type="button" aria-expanded="false">I’m an organizer or sponsor—who should I contact? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="faq-answer"><div>Use the contact form below and choose the closest topic. A real team contact and sponsor information should be added here before launch.</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <span class="eyebrow">Say hello</span>
+            <h2>HAVE A QUESTION?<br>WE’RE ALL EARS.</h2>
+            <p>Want to volunteer, partner with the fest, or get help with an event? Send a note to the organizing team.</p>
+            <div class="contact-details">
+              <span class="contact-detail"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Add the official fest email before launch</span>
+              <span class="contact-detail"><svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2" stroke="currentColor" stroke-width="1.6"/></svg> Your campus · venue details coming soon</span>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="field"><label for="contactName">Your name</label><input id="contactName" name="name" autocomplete="name" required placeholder="What should we call you?"></div>
+            <div class="field"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="field"><label for="contactTopic">I’m reaching out about</label><select id="contactTopic" name="topic"><option>Event question</option><option>Volunteering</option><option>Sponsorship</option><option>Accessibility support</option><option>Something else</option></select></div>
+            <div class="field"><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" required placeholder="Tell us a little more…"></textarea></div>
+            <button class="btn" type="submit">Send a note <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Preview only: this form does not send or store your message. Connect it to a contact service before launch.</p>
+            <p class="form-feedback" id="contactFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18V6l14 12V6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="18" r="2" fill="currentColor"/></svg></span><span>TECHNOVA<small>COLLEGE TECH FEST</small></span></a>
+      <span class="footer-copy">A student-led celebration of curiosity, creativity &amp; connection.</span>
+      <div class="footer-links"><a href="#about">About</a><a href="#events">Events</a><a href="#faq">FAQs</a><button type="button" class="text-link" id="footerAdmin" style="border:0;background:none;padding:0;cursor:pointer;font-size:11px">Organizer preview</button></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <section class="modal" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const events = [
+        { id: "build-a-thon", title: "Build-a-thon", category: "technical", glyph: "</>", color: "linear-gradient(135deg,#31306b,#161b29 70%)", description: "A fast-paced team challenge. Spot a real-world problem and prototype a thoughtful solution.", date: "Fest day · TBA", time: "09:30 – 13:30", venue: "Innovation lab · TBA", deadline: "Registration deadline to be announced", capacity: "Limited team slots", team: "2–4 people", minTeamSize: 2, maxTeamSize: 4, eligibility: "Open to enrolled college students", rules: "Bring a laptop and your curiosity. Teams present a working concept at the end; final judging criteria will be shared before registration opens.", status: "Published" },
+        { id: "design-sprint", title: "Design Sprint", category: "creative", glyph: "✳", color: "linear-gradient(135deg,#634277,#1b1b2b 74%)", description: "Turn a messy idea into a clear, clickable concept in one creative afternoon.", date: "Fest day · TBA", time: "10:00 – 12:30", venue: "Studio space · TBA", deadline: "Registration deadline to be announced", capacity: "Open until full", team: "1–3 people", minTeamSize: 1, maxTeamSize: 3, eligibility: "Open to all experience levels", rules: "Bring your own device if you have one. Starter materials will be provided; judging details and submission format will be announced.", status: "Published" },
+        { id: "ai-for-good", title: "AI for Good", category: "workshop", glyph: "AI", color: "linear-gradient(135deg,#225b5b,#161f2a 74%)", description: "A friendly, hands-on introduction to designing AI ideas with people and purpose in mind.", date: "Fest day · TBA", time: "11:00 – 12:30", venue: "Seminar room · TBA", deadline: "Registration deadline to be announced", capacity: "Seats limited", team: "Individual", minTeamSize: 1, maxTeamSize: 1, eligibility: "Beginner-friendly; no prior AI experience required", rules: "Bring a laptop if possible. This is a learning workshop, not a coding prerequisite; the exact session materials will be confirmed.", status: "Published" },
+        { id: "bug-hunt", title: "Bug Hunt", category: "technical", glyph: "{ }", color: "linear-gradient(135deg,#365641,#17211e 74%)", description: "Read the clues, trace the logic, and race your team to a clean fix.", date: "Fest day · TBA", time: "13:00 – 14:30", venue: "Computer lab · TBA", deadline: "Registration deadline to be announced", capacity: "Limited seats", team: "1–2 people", minTeamSize: 1, maxTeamSize: 2, eligibility: "Check final challenge rules on event day", rules: "Participants solve a curated set of coding and debugging puzzles. Languages, allowed resources, scoring, and equipment will be announced.", status: "Published" },
+        { id: "pixel-play", title: "Pixel Play", category: "gaming", glyph: "◈", color: "linear-gradient(135deg,#75452f,#24202a 74%)", description: "Bring your reflexes and your best game face to a friendly campus showdown.", date: "Fest day · TBA", time: "14:00 – 16:00", venue: "Gaming lounge · TBA", deadline: "Registration deadline to be announced", capacity: "Bracket capacity TBA", team: "Solo or duo · TBA", minTeamSize: 1, maxTeamSize: 2, eligibility: "Game and format to be announced", rules: "Tournament title, match format, equipment, and fair-play rules will be published with the final event details.", status: "Published" },
+        { id: "open-mic-tech", title: "Open Mic: Future", category: "creative", glyph: "♫", color: "linear-gradient(135deg,#754250,#241927 74%)", description: "Show us the future through a demo, a story, a sound, or an unexpected idea.", date: "Fest day · TBA", time: "16:30 – 18:00", venue: "Main stage · TBA", deadline: "Sign-up window to be announced", capacity: "Stage slots limited", team: "Solo or group", minTeamSize: 1, maxTeamSize: 6, eligibility: "Open to campus community", rules: "Performances and demos must fit the published time limit and campus event guidelines. Sign-up and equipment details are coming soon.", status: "Published" }
+      ];
+
+      const schedule = {
+        1: [
+          ["09:00", "Doors open & fest welcome", "Main quad", "Gather"],
+          ["09:30", "Build-a-thon · opening brief", "Innovation lab", "Technical"],
+          ["10:00", "Design Sprint · kickoff", "Studio space", "Creative"],
+          ["11:00", "AI for Good · hands-on session", "Seminar room", "Workshop"],
+          ["12:30", "Campus lunch & meet-up", "Food court", "Community"],
+          ["13:00", "Bug Hunt · challenge begins", "Computer lab", "Technical"],
+          ["15:00", "Build-a-thon · demo showcase", "Main stage", "Showcase"]
+        ],
+        2: [
+          ["09:30", "Doors open & day-two welcome", "Main quad", "Gather"],
+          ["10:00", "Build-a-thon · final presentations", "Main stage", "Showcase"],
+          ["11:30", "Creative tech workshop", "Studio space", "Workshop"],
+          ["13:00", "Pixel Play · tournament rounds", "Gaming lounge", "Gaming"],
+          ["14:00", "Community lunch & partner meet-up", "Food court", "Community"],
+          ["16:00", "Open Mic: Future", "Main stage", "Creative"],
+          ["17:30", "Winners, thanks & closing", "Main stage", "Celebrate"]
+        ]
+      };
+
+      const storeKey = "technova-preview-state-v1";
+      const loadState = () => {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(storeKey) || "{}");
+          return {
+            user: parsed.user || null,
+            registrations: Array.isArray(parsed.registrations) ? parsed.registrations : [],
+            eventStatus: parsed.eventStatus || {},
+            registrationStatus: parsed.registrationStatus || {}
+          };
+        } catch (error) {
+          console.warn("Could not read the local demo state.", error);
+          return { user: null, registrations: [], eventStatus: {}, registrationStatus: {} };
+        }
+      };
+      let state = loadState();
+      const saveState = () => {
+        try { localStorage.setItem(storeKey, JSON.stringify(state)); }
+        catch (error) { console.warn("Could not save the local demo state.", error); toast("Your browser could not save this preview state."); }
+      };
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const icon = {
+        arrow: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        clock: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        pin: '<svg viewBox="0 0 24 24" fill="none"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2" stroke="currentColor" stroke-width="1.6"/></svg>',
+        team: '<svg viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      };
+      let currentFilter = "all";
+      let currentDay = "1";
+      let selectedEvent = null;
+      let toastTimer;
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalContent = document.getElementById("modalContent");
+      const modalDialog = document.getElementById("modalDialog");
+
+      function toast(message) {
+        const node = document.getElementById("toast");
+        node.textContent = message;
+        node.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => node.classList.remove("show"), 3200);
+      }
+
+      function openModal(html, wide) {
+        modalContent.innerHTML = html;
+        modalDialog.classList.toggle("modal-wide", Boolean(wide));
+        modalBackdrop.classList.add("open");
+        document.body.classList.add("modal-open");
+        const close = modalContent.querySelector(".close-btn");
+        if (close) close.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        modalContent.innerHTML = "";
+        modalDialog.classList.remove("modal-wide");
+        selectedEvent = null;
+      }
+
+      function renderEvents() {
+        const query = document.getElementById("eventSearch").value.trim().toLowerCase();
+        const filtered = events.filter((event) => {
+          const visible = (state.eventStatus[event.id] || event.status) === "Published";
+          return visible && (currentFilter === "all" || event.category === currentFilter) &&
+            (!query || `${event.title} ${event.description} ${event.category}`.toLowerCase().includes(query));
+        });
+        const grid = document.getElementById("eventGrid");
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="event-empty">No events match that search. Try another category or search term.</div>';
+          return;
+        }
+        grid.innerHTML = filtered.map((event) => `
+          <article class="event-card">
+            <button class="event-art" type="button" data-event="${escapeHtml(event.id)}" style="--card-bg:${event.color}" aria-label="View ${escapeHtml(event.title)} details">
+              <span class="event-glyph" aria-hidden="true">${escapeHtml(event.glyph)}</span>
+              <span class="category-tag">${escapeHtml(event.category)}</span>
+            </button>
+            <div class="event-body">
+              <div class="event-title-row"><h3>${escapeHtml(event.title)}</h3><button class="event-arrow" type="button" data-event="${escapeHtml(event.id)}" aria-label="View ${escapeHtml(event.title)} details">${icon.arrow}</button></div>
+              <p>${escapeHtml(event.description)}</p>
+              <div class="event-meta"><span>${icon.clock} ${escapeHtml(event.time)}</span><span>${icon.team} ${escapeHtml(event.team)}</span><span>${icon.pin} ${escapeHtml(event.venue.split(" · ")[0])}</span></div>
+            </div>
+          </article>`).join("");
+      }
+
+      function renderSchedule(day) {
+        currentDay = day;
+        document.querySelectorAll(".day-btn").forEach((button) => {
+          const active = button.dataset.day === day;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+        });
+        document.getElementById("scheduleList").innerHTML = schedule[day].map(([time, title, venue, type]) => `
+          <article class="schedule-item"><time class="schedule-time">${escapeHtml(time)}</time><div class="schedule-event"><strong>${escapeHtml(title)}</strong><span class="schedule-type">${escapeHtml(type)}</span></div><span class="schedule-room">${escapeHtml(venue)}</span></article>`).join("");
+      }
+
+      function showEventDetails(id) {
+        const event = events.find((item) => item.id === id);
+        if (!event) return;
+        selectedEvent = event;
+        const registered = state.registrations.some((registration) => registration.eventId === id && registration.status !== "cancelled");
+        openModal(`
+          <div class="detail-hero" style="--card-bg:${event.color}"><span class="detail-glyph" aria-hidden="true">${escapeHtml(event.glyph)}</span><span class="category-tag">${escapeHtml(event.category)}</span></div>
+          <div class="modal-head"><div><h2 id="modalTitle">${escapeHtml(event.title)}</h2><p>Event details · sample content to be confirmed by organizers</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div>
+          <div class="modal-content">
+            <p class="detail-desc">${escapeHtml(event.description)}</p>
+            <div class="detail-facts">
+              <div class="detail-fact"><span>Date &amp; time</span><strong>${escapeHtml(event.date)} · ${escapeHtml(event.time)}</strong></div>
+              <div class="detail-fact"><span>Venue</span><strong>${escapeHtml(event.venue)}</strong></div>
+              <div class="detail-fact"><span>Team size</span><strong>${escapeHtml(event.team)}</strong></div>
+              <div class="detail-fact"><span>Capacity</span><strong>${escapeHtml(event.capacity)}</strong></div>
+              <div class="detail-fact"><span>Eligibility</span><strong>${escapeHtml(event.eligibility)}</strong></div>
+              <div class="detail-fact"><span>Registration deadline</span><strong>${escapeHtml(event.deadline)}</strong></div>
+            </div>
+            <div class="detail-rules"><strong>Rules &amp; what to know</strong><p>${escapeHtml(event.rules)}</p></div>
+            <div class="detail-actions"><button class="btn" type="button" data-register="${escapeHtml(event.id)}">${registered ? "You're registered" : "Register interest"} <span aria-hidden="true">↗</span></button><button class="btn btn-quiet" type="button" data-modal-close>Close</button></div>
+            <p class="form-note" style="margin-top:12px">This is a front-end preview. Official dates, event rules, capacity and registration will be configured by the fest team.</p>
+          </div>`);
+      }
+
+      const iconClose = '<svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+      function showAuth(mode = "signup", eventId = null) {
+        selectedEvent = eventId ? events.find((event) => event.id === eventId) : null;
+        openModal(`
+          <div class="modal-head"><div><h2 id="modalTitle">${selectedEvent ? "Save your spot." : "You belong here."}</h2><p>${selectedEvent ? `Create a preview account to register interest in ${escapeHtml(selectedEvent.title)}.` : "Set up a participant profile to keep your fest plans together."}</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div>
+          <div class="modal-content">
+            <div class="auth-tabs"><button type="button" class="auth-tab ${mode === "signup" ? "active" : ""}" data-auth-mode="signup">Create account</button><button type="button" class="auth-tab ${mode === "login" ? "active" : ""}" data-auth-mode="login">Sign in</button></div>
+            <form class="auth-form" id="authForm">
+              ${mode === "signup" ? '<div class="field"><label for="authName">Full name</label><input id="authName" name="name" required autocomplete="name" placeholder="Your name"></div>' : ""}
+              <div class="field"><label for="authEmail">Email address</label><input id="authEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+              <div class="field"><label for="authPassword">Password</label><input id="authPassword" name="password" type="password" minlength="6" required autocomplete="${mode === "signup" ? "new-password" : "current-password"}" placeholder="At least 6 characters"></div>
+              <button class="btn" type="submit">${mode === "signup" ? "Create preview account" : "Sign in to preview"} <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="demo-warning">Demo only: this page has no authentication server. Your password is never saved; use a fictitious password. Do not enter real credentials.</p>
+          </div>`);
+      }
+
+      function showParticipantDashboard(tab = "registrations") {
+        if (!state.user) {
+          showAuth("login");
+          return;
+        }
+        const myRegs = state.registrations.filter((registration) => registration.email === state.user.email);
+        const activeRegs = myRegs.filter((registration) => (state.registrationStatus[registration.code] || registration.status) !== "cancelled");
+        const tabs = `<div class="dashboard-tabs"><button class="dashboard-tab ${tab === "registrations" ? "active" : ""}" data-dashboard-tab="registrations">My registrations</button><button class="dashboard-tab ${tab === "profile" ? "active" : ""}" data-dashboard-tab="profile">My profile</button><button class="dashboard-tab" data-signout>Sign out</button></div>`;
+        let body = "";
+        if (tab === "profile") {
+          body = `<div class="dashboard-content"><h3 style="margin:0 0 14px">Your details</h3><form id="profileForm" class="auth-form"><div class="field"><label for="profileName">Full name</label><input id="profileName" name="name" required value="${escapeHtml(state.user.name)}"></div><div class="field"><label for="profileEmail">Email address</label><input id="profileEmail" type="email" value="${escapeHtml(state.user.email)}" disabled></div><div class="field"><label for="profileCollege">College / organization</label><input id="profileCollege" name="college" value="${escapeHtml(state.user.college || "")}" placeholder="Optional"></div><div class="field"><label for="profileStudentId">Student ID</label><input id="profileStudentId" name="studentId" value="${escapeHtml(state.user.studentId || "")}" placeholder="Optional"></div><button class="btn" type="submit">Save preview profile</button></form></div>`;
+        } else {
+          const rows = myRegs.map((registration) => {
+            const event = events.find((item) => item.id === registration.eventId);
+            const status = state.registrationStatus[registration.code] || registration.status;
+            return event ? `<tr><td>${escapeHtml(event.title)}${registration.team ? `<br><span style="color:var(--muted)">${escapeHtml(registration.team)} · ${(registration.members || []).map(escapeHtml).join(", ")}</span>` : ""}</td><td>${escapeHtml(registration.code)}</td><td><span class="status-tag ${status === "pending" ? "status-pending" : ""}">${escapeHtml(status)}</span></td><td>${escapeHtml(registration.createdAt)}</td><td>${status === "cancelled" ? "—" : `<button class="mini-btn" type="button" data-cancel-reg="${escapeHtml(registration.code)}">Cancel</button>`}</td></tr>` : "";
+          }).join("");
+          body = `<div class="dashboard-content"><div class="dashboard-stats"><div class="dashboard-stat"><strong>${activeRegs.length}</strong><span>ACTIVE REGISTRATIONS</span></div><div class="dashboard-stat"><strong>${events.length}</strong><span>EVENTS TO EXPLORE</span></div><div class="dashboard-stat"><strong>1</strong><span>PARTICIPANT PROFILE</span></div><div class="dashboard-stat"><strong>●</strong><span>PREVIEW MODE</span></div></div><h3 style="margin:0 0 12px">Your fest plans &amp; history</h3>${rows ? `<div class="table-wrap"><table><thead><tr><th>Event / team</th><th>Confirmation</th><th>Status</th><th>Registered</th><th>Manage</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<div class="empty-note">No registrations yet. Pick an event and start planning your fest.</div>'}<p class="form-note" style="margin-top:12px">Registration data is stored only in this browser for this preview. It is not sent to organizers.</p></div>`;
+        }
+        openModal(`<div class="modal-head"><div><h2 id="modalTitle">Hey, ${escapeHtml(state.user.name.split(" ")[0])}.</h2><p>Your participant dashboard · preview</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div>${tabs}${body}`);
+      }
+
+      function exportCsv() {
+        const rows = [["Registration code", "Participant", "Email", "Event", "Team", "Status", "Registered at"]];
+        state.registrations.forEach((registration) => {
+          const event = events.find((item) => item.id === registration.eventId);
+          if (event) rows.push([registration.code, registration.name, registration.email, event.title, registration.team || "", state.registrationStatus[registration.code] || registration.status, registration.createdAt]);
+        });
+        const csv = rows.map((row) => row.map((field) => `"${String(field).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "technova-preview-registrations.csv";
+        link.click();
+        URL.revokeObjectURL(url);
+        toast("Preview registrations exported as CSV.");
+      }
+
+      function showAdmin(tab = "overview", query = "") {
+        const allRegs = state.registrations;
+        const registrations = allRegs.filter((reg) => {
+          const event = events.find((item) => item.id === reg.eventId);
+          const text = `${reg.name} ${reg.email} ${event ? event.title : ""} ${reg.code}`.toLowerCase();
+          return text.includes(query.toLowerCase());
+        });
+        let panel = "";
+        if (tab === "events") {
+          panel = `<div class="admin-toolbar"><p>Manage the sample event catalogue. Changes apply only in this browser.</p><button class="btn btn-small" type="button" data-add-event>Add sample event</button></div><div class="table-wrap"><table><thead><tr><th>Event</th><th>Category</th><th>Registration details</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>${events.map((event) => `<tr><td>${escapeHtml(event.title)}</td><td>${escapeHtml(event.category)}</td><td>${escapeHtml(event.team)} · ${escapeHtml(event.capacity)}</td><td><span class="status-tag ${(state.eventStatus[event.id] || event.status) !== "Published" ? "status-pending" : ""}">${escapeHtml(state.eventStatus[event.id] || event.status)}</span></td><td><div class="row-actions"><button class="mini-btn" type="button" data-edit-event="${escapeHtml(event.id)}">Edit</button><button class="mini-btn" type="button" data-toggle-event="${escapeHtml(event.id)}">${(state.eventStatus[event.id] || event.status) === "Published" ? "Unpublish" : "Publish"}</button><button class="mini-btn" type="button" data-delete-event="${escapeHtml(event.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`;
+        } else if (tab === "registrations") {
+          panel = `<div class="admin-toolbar"><p>Search, review, and export preview entries.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="search-box"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="adminSearch" type="search" placeholder="Search registrations…" value="${escapeHtml(query)}"></label><button class="btn btn-quiet btn-small" type="button" data-export>Export CSV</button></div></div>${registrations.length ? `<div class="table-wrap"><table><thead><tr><th>Participant</th><th>Email</th><th>Event / team</th><th>Confirmation</th><th>Status</th><th>Review</th></tr></thead><tbody>${registrations.map((reg) => { const event = events.find((item) => item.id === reg.eventId); const status = state.registrationStatus[reg.code] || reg.status; return `<tr><td>${escapeHtml(reg.name)}</td><td>${escapeHtml(reg.email)}</td><td>${escapeHtml(event ? event.title : "Removed event")}${reg.team ? ` · ${escapeHtml(reg.team)}` : ""}</td><td>${escapeHtml(reg.code)}</td><td><span class="status-tag ${status === "pending" ? "status-pending" : ""}">${escapeHtml(status)}</span></td><td><div class="row-actions"><button class="mini-btn" type="button" data-review="${escapeHtml(reg.code)}:confirmed">Approve</button><button class="mini-btn" type="button" data-review="${escapeHtml(reg.code)}:rejected">Reject</button></div></td></tr>`; }).join("")}</tbody></table></div>` : '<div class="empty-note">No preview registrations match that search.</div>'}`;
+        } else if (tab === "content") {
+          panel = `<div class="dashboard-stats"><div class="dashboard-stat"><strong>${events.length}</strong><span>EVENTS IN PREVIEW</span></div><div class="dashboard-stat"><strong>06</strong><span>SCHEDULE ITEMS PER DAY</span></div><div class="dashboard-stat"><strong>06</strong><span>FAQ ENTRIES</span></div><div class="dashboard-stat"><strong>05</strong><span>GALLERY PLACEHOLDERS</span></div></div><h3 style="margin:0 0 10px">Content checklist</h3><div class="table-wrap"><table><thead><tr><th>Content</th><th>Preview state</th><th>Next step</th></tr></thead><tbody><tr><td>Announcements</td><td><span class="status-tag status-pending">Sample notice</span></td><td>Publish real updates and priorities</td></tr><tr><td>Schedule</td><td><span class="status-tag status-pending">Sample timings</span></td><td>Confirm dates, rooms, and sessions</td></tr><tr><td>Sponsors</td><td><span class="status-tag status-pending">Placeholder names</span></td><td>Replace with approved partners and logos</td></tr><tr><td>Gallery</td><td><span class="status-tag status-pending">Moodboard photos</span></td><td>Upload approved fest photos</td></tr></tbody></table></div>`;
+        } else {
+          panel = `<div class="dashboard-stats"><div class="dashboard-stat"><strong>${events.length}</strong><span>EVENTS</span></div><div class="dashboard-stat"><strong>${allRegs.length}</strong><span>REGISTRATIONS</span></div><div class="dashboard-stat"><strong>${new Set(allRegs.map((reg) => reg.email)).size}</strong><span>PARTICIPANTS</span></div><div class="dashboard-stat"><strong>${events.filter((event) => (state.eventStatus[event.id] || event.status) === "Published").length}</strong><span>PUBLISHED EVENTS</span></div></div><h3 style="margin:0 0 12px">Recent registrations</h3>${allRegs.length ? `<div class="table-wrap"><table><thead><tr><th>Participant</th><th>Event</th><th>Confirmation</th><th>Status</th></tr></thead><tbody>${allRegs.slice(-5).reverse().map((reg) => { const event = events.find((item) => item.id === reg.eventId); const status = state.registrationStatus[reg.code] || reg.status; return `<tr><td>${escapeHtml(reg.name)}</td><td>${escapeHtml(event ? event.title : "Removed event")}</td><td>${escapeHtml(reg.code)}</td><td><span class="status-tag">${escapeHtml(status)}</span></td></tr>`; }).join("")}</tbody></table></div>` : '<div class="empty-note">Your preview registration list is empty. Add a sample registration using the participant flow to explore the dashboard.</div>'}<p class="form-note" style="margin-top:14px">Production admin actions should be protected by authenticated, role-based server access and recorded in an audit history.</p>`;
+        }
+        const tabs = [["overview", "Overview"], ["events", "Events"], ["registrations", "Registrations"], ["content", "Content"]];
+        openModal(`<div class="modal-head"><div><h2 id="modalTitle">Organizer console</h2><p>Admin dashboard preview · no server or access control</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div><p class="admin-tabs-note">Demo data only. This preview does not create, publish, or approve real entries; production admin access must be secured on the server.</p><div class="dashboard-tabs">${tabs.map(([id, label]) => `<button class="dashboard-tab ${tab === id ? "active" : ""}" type="button" data-admin-tab="${id}">${label}</button>`).join("")}</div><div class="dashboard-content">${panel}</div>`, true);
+      }
+
+      function showRegistrationForm(eventId) {
+        const event = events.find((item) => item.id === eventId);
+        if (!event || !state.user) return;
+        selectedEvent = event;
+        const sizes = Array.from({ length: event.maxTeamSize - event.minTeamSize + 1 }, (_, index) => event.minTeamSize + index);
+        openModal(`
+          <div class="modal-head"><div><h2 id="modalTitle">Your ${event.maxTeamSize > 1 ? "team" : "spot"} for ${escapeHtml(event.title)}.</h2><p>You’ll be the team lead. Add your teammates so everyone’s on the entry.</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div>
+          <div class="modal-content">
+            <form class="auth-form" id="registrationForm" data-event-id="${escapeHtml(event.id)}">
+              <div class="field"><label for="registrationTeamSize">Team size (including you)</label><select id="registrationTeamSize" name="teamSize" ${sizes.length === 1 ? "disabled" : ""}>${sizes.map((size) => `<option value="${size}">${size} ${size === 1 ? "person" : "people"}</option>`).join("")}</select></div>
+              <div class="field" id="teamNameField" ${event.maxTeamSize === 1 ? "hidden" : ""}><label for="registrationTeamName">Team name</label><input id="registrationTeamName" name="teamName" maxlength="120" placeholder="Give your crew a name" ${event.minTeamSize > 1 ? "required" : ""}></div>
+              <div class="field" id="teamMembersField" ${event.maxTeamSize === 1 ? "hidden" : ""}><label for="registrationMembers">Teammate names (not including you)</label><textarea id="registrationMembers" name="members" placeholder="One name per line" ${event.minTeamSize > 1 ? "required" : ""}></textarea><span class="form-note" id="teamSizeHint">Add ${Math.max(0, event.minTeamSize - 1)}–${event.maxTeamSize - 1} teammate name(s) for this entry.</span></div>
+              <button class="btn" type="submit">Confirm preview registration <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="demo-warning">This is a local preview only. Team details stay in this browser and are not sent to fest organizers.</p>
+          </div>`);
+        const sizeSelect = document.getElementById("registrationTeamSize");
+        const membersField = document.getElementById("teamMembersField");
+        const nameInput = document.getElementById("registrationTeamName");
+        const memberInput = document.getElementById("registrationMembers");
+        const hint = document.getElementById("teamSizeHint");
+        if (sizeSelect) sizeSelect.addEventListener("change", () => {
+          const size = Number(sizeSelect.value);
+          const needsTeam = size > 1;
+          membersField.hidden = !needsTeam;
+          document.getElementById("teamNameField").hidden = !needsTeam;
+          nameInput.required = needsTeam;
+          memberInput.required = needsTeam;
+          hint.textContent = `Add exactly ${size - 1} teammate name(s) for this ${size}-person entry.`;
+        });
+      }
+
+      function makeRegistration(eventId, teamName = "", members = []) {
+        const event = events.find((item) => item.id === eventId);
+        if (!event) return;
+        if (!state.user) {
+          showAuth("signup", eventId);
+          return;
+        }
+        if (state.registrations.some((registration) => registration.eventId === eventId && registration.email === state.user.email && registration.status !== "cancelled")) {
+          toast("You already have a preview registration for this event.");
+          showParticipantDashboard();
+          return;
+        }
+        const code = `TN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+        state.registrations.push({
+          eventId,
+          email: state.user.email,
+          name: state.user.name,
+          code,
+          status: "confirmed",
+          team: teamName,
+          members,
+          createdAt: new Date().toLocaleDateString()
+        });
+        saveState();
+        toast(`Preview registration created · ${code}`);
+        showParticipantDashboard();
+      }
+
+      document.getElementById("eventFilters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-category]");
+        if (!button) return;
+        currentFilter = button.dataset.category;
+        document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("active", chip === button));
+        renderEvents();
+      });
+      document.getElementById("eventSearch").addEventListener("input", renderEvents);
+      document.getElementById("eventGrid").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-event]");
+        if (button) showEventDetails(button.dataset.event);
+      });
+      document.querySelectorAll(".day-btn").forEach((button) => button.addEventListener("click", () => renderSchedule(button.dataset.day)));
+      document.querySelectorAll(".faq-question").forEach((button) => button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      }));
+
+      document.querySelectorAll("[data-open-auth]").forEach((button) => button.addEventListener("click", () => state.user ? showParticipantDashboard() : showAuth()));
+      document.getElementById("accountButton").addEventListener("click", () => state.user ? showParticipantDashboard() : showAuth("login"));
+      document.getElementById("openAdmin").addEventListener("click", () => showAdmin());
+      document.getElementById("footerAdmin").addEventListener("click", () => showAdmin());
+
+      modalBackdrop.addEventListener("click", (event) => {
+        if (event.target === modalBackdrop || event.target.closest("[data-modal-close]") || event.target.closest(".close-btn")) closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modalBackdrop.classList.contains("open")) closeModal();
+      });
+      modalContent.addEventListener("click", (event) => {
+        const authTab = event.target.closest("[data-auth-mode]");
+        if (authTab) { showAuth(authTab.dataset.authMode, selectedEvent ? selectedEvent.id : null); return; }
+        const register = event.target.closest("[data-register]");
+        if (register) {
+          if (!state.user) showAuth("signup", register.dataset.register);
+          else showRegistrationForm(register.dataset.register);
+          return;
+        }
+        const dashboardTab = event.target.closest("[data-dashboard-tab]");
+        if (dashboardTab) { showParticipantDashboard(dashboardTab.dataset.dashboardTab); return; }
+        const cancelRegistration = event.target.closest("[data-cancel-reg]");
+        if (cancelRegistration) {
+          const registration = state.registrations.find((item) => item.code === cancelRegistration.dataset.cancelReg);
+          if (!registration || (state.registrationStatus[registration.code] || registration.status) === "cancelled") return;
+          state.registrationStatus[registration.code] = "cancelled";
+          saveState();
+          showParticipantDashboard();
+          toast("Preview registration cancelled. Check event rules before cancelling a real entry.");
+          return;
+        }
+        if (event.target.closest("[data-signout]")) {
+          state.user = null;
+          saveState();
+          toast("Signed out of the participant preview.");
+          closeModal();
+          return;
+        }
+        const adminTab = event.target.closest("[data-admin-tab]");
+        if (adminTab) { showAdmin(adminTab.dataset.adminTab, document.getElementById("adminSearch")?.value || ""); return; }
+        if (event.target.closest("[data-export]")) { exportCsv(); return; }
+        const review = event.target.closest("[data-review]");
+        if (review) {
+          const [code, status] = review.dataset.review.split(":");
+          state.registrationStatus[code] = status;
+          saveState();
+          showAdmin("registrations", document.getElementById("adminSearch")?.value || "");
+          toast(`Preview registration marked ${status}.`);
+          return;
+        }
+        const toggle = event.target.closest("[data-toggle-event]");
+        if (toggle) {
+          const item = events.find((candidate) => candidate.id === toggle.dataset.toggleEvent);
+          if (!item) return;
+          state.eventStatus[item.id] = (state.eventStatus[item.id] || item.status) === "Published" ? "Unpublished" : "Published";
+          saveState();
+          showAdmin("events");
+          renderEvents();
+          toast(`${item.title} is now ${state.eventStatus[item.id].toLowerCase()} in this preview.`);
+          return;
+        }
+        const edit = event.target.closest("[data-edit-event]");
+        if (edit) {
+          const item = events.find((candidate) => candidate.id === edit.dataset.editEvent);
+          if (!item) return;
+          const title = window.prompt("Edit event title (preview only):", item.title);
+          if (title && title.trim()) {
+            item.title = title.trim();
+            saveState();
+            showAdmin("events");
+            renderEvents();
+            toast("Sample event updated in this page session.");
+          }
+          return;
+        }
+        const remove = event.target.closest("[data-delete-event]");
+        if (remove) {
+          const index = events.findIndex((candidate) => candidate.id === remove.dataset.deleteEvent);
+          if (index < 0 || !window.confirm(`Delete the sample event "${events[index].title}" from this preview?`)) return;
+          delete state.eventStatus[events[index].id];
+          events.splice(index, 1);
+          saveState();
+          showAdmin("events");
+          renderEvents();
+          toast("Sample event removed from this preview.");
+          return;
+        }
+        if (event.target.closest("[data-add-event]")) {
+          const title = window.prompt("New sample event name:");
+          if (!title || !title.trim()) return;
+          const id = `custom-${Date.now()}`;
+          events.push({ id, title: title.trim(), category: "technical", glyph: "✳", color: "linear-gradient(135deg,#374b5e,#171b27)", description: "New sample event. Add confirmed details before launch.", date: "Fest day · TBA", time: "Time to be announced", venue: "Venue to be announced", deadline: "Registration deadline to be announced", capacity: "Capacity to be confirmed", team: "Team size to be confirmed", eligibility: "Eligibility to be confirmed", rules: "Rules and event details to be confirmed by organizers.", status: "Published" });
+          saveState();
+          showAdmin("events");
+          renderEvents();
+          toast("Sample event added to this preview.");
+        }
+      });
+      modalContent.addEventListener("input", (event) => {
+        if (event.target.id === "adminSearch") {
+          const start = event.target.selectionStart;
+          const end = event.target.selectionEnd;
+          showAdmin("registrations", event.target.value);
+          const replacement = document.getElementById("adminSearch");
+          replacement.focus();
+          replacement.setSelectionRange(start, end);
+        }
+      });
+      modalContent.addEventListener("submit", (event) => {
+        if (event.target.id === "authForm") {
+          event.preventDefault();
+          const form = new FormData(event.target);
+          const email = String(form.get("email")).trim().toLowerCase();
+          const name = String(form.get("name") || (state.user && state.user.email === email ? state.user.name : email.split("@")[0])).trim();
+          if (!email || !name) return;
+          state.user = { name, email, college: "", studentId: "" };
+          saveState();
+          const eventId = selectedEvent && selectedEvent.id;
+          if (eventId) showRegistrationForm(eventId);
+          else {
+            toast(`Welcome, ${name.split(" ")[0]}! Participant preview is ready.`);
+            showParticipantDashboard();
+          }
+          return;
+        }
+        if (event.target.id === "registrationForm") {
+          event.preventDefault();
+          const eventId = event.target.dataset.eventId;
+          const eventDetails = events.find((item) => item.id === eventId);
+          if (!eventDetails || !state.user) return;
+          const form = new FormData(event.target);
+          const size = Number(form.get("teamSize") || 1);
+          const members = String(form.get("members") || "").split(/[\n,]+/).map((name) => name.trim()).filter(Boolean);
+          if (size < eventDetails.minTeamSize || size > eventDetails.maxTeamSize || members.length !== size - 1) {
+            toast(`Enter exactly ${size - 1} teammate name(s) for a team of ${size}.`);
+            return;
+          }
+          const teamName = String(form.get("teamName") || "").trim();
+          if (size > 1 && !teamName) {
+            toast("Add a team name to continue.");
+            return;
+          }
+          makeRegistration(eventId, teamName, members);
+          return;
+        }
+        if (event.target.id === "profileForm") {
+          event.preventDefault();
+          const form = new FormData(event.target);
+          state.user = { ...state.user, name: String(form.get("name")).trim(), college: String(form.get("college")).trim(), studentId: String(form.get("studentId")).trim() };
+          saveState();
+          toast("Preview profile updated.");
+          showParticipantDashboard("profile");
+          return;
+        }
+      });
+      document.getElementById("contactForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.getElementById("contactFeedback").textContent = "Thanks! This is a preview—the form is not connected to a mail service.";
+        event.target.reset();
+      });
+
+      document.querySelectorAll("[data-lightbox]").forEach((button) => button.addEventListener("click", () => {
+        const source = button.dataset.lightbox;
+        openModal(`<div class="modal-head"><div><h2 id="modalTitle">Fest moments</h2><p>Gallery preview image</p></div><button class="close-btn" type="button" aria-label="Close dialog">${iconClose}</button></div><div class="modal-content"><img src="${escapeHtml(source)}" alt="Expanded fest gallery preview" style="width:100%;max-height:62vh;object-fit:contain;border-radius:12px"></div>`);
+      }));
+      const mobileToggle = document.getElementById("mobileToggle");
+      mobileToggle.addEventListener("click", () => {
+        const open = document.getElementById("navLinks").classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(open));
+      });
+      document.querySelectorAll("#navLinks a").forEach((link) => link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+      }));
+
+      renderEvents();
+      renderSchedule("1");
+    })();
+  </script>
+</body>
+</html>
